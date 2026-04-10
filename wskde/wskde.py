@@ -151,7 +151,7 @@ class WSKDE:
     def set_training_samples(self, X : torch.Tensor | np.ndarray, Y : torch.Tensor | np.ndarray) -> None:
         '''
             shape of tensors:
-            x: {n x 2}
+            x: {n x d}
             y: {n}
         '''
         if isinstance(X, np.ndarray):
@@ -159,7 +159,7 @@ class WSKDE:
         if isinstance(Y, np.ndarray):   
             Y = torch.from_numpy(Y)
 
-        self.X = X #shape (n,2)
+        self.X = X #shape (n,d)
         self.Y = Y #shape (n)
         self.n = len(X)
 
